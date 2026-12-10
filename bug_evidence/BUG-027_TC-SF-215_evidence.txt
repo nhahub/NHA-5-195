@@ -1,0 +1,17 @@
+Bug ID: BUG-027
+TC ID: TC-SF-215
+Title: Submit review text at minimum boundary — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Enter exactly 25 characters 2) Enter name 3) Select rating 4) Submit
+
+Expected Result:
+Review is accepted for moderation
+
+Actual Result (from sheet):
+25-char review text -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same pattern.

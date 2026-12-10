@@ -1,0 +1,17 @@
+Bug ID: BUG-028
+TC ID: TC-SF-216
+Title: Submit review above maximum length — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Enter 1001-character review 2) Select rating 3) Submit
+
+Expected Result:
+Length validation appears; review is not submitted
+
+Actual Result (from sheet):
+1001-char review text -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same pattern.

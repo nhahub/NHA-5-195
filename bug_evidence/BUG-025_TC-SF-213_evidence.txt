@@ -1,0 +1,17 @@
+Bug ID: BUG-025
+TC ID: TC-SF-213
+Title: Submit review with empty name — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Leave Name empty 2) Enter valid review 3) Select rating 4) Submit
+
+Expected Result:
+Validation states review name must meet configured length; review is not submitted
+
+Actual Result (from sheet):
+Empty reviewer name -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same non-json response pattern as BUG-024.

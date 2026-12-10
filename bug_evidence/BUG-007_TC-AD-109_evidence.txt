@@ -1,0 +1,19 @@
+Bug ID: BUG-007
+TC ID: TC-AD-109
+Title: Description 2 chars — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Description="ab" 2) rest valid 3) Save
+
+Expected Result:
+"Description must be more than 3 characters!"
+
+Actual Result (from sheet):
+Short description validation -> {'raw': '<b>Warning</b>: Undefined array key "information_id" in <b>/var/www/html/admin/controller/catalog/information.php</b> on line <b>347</b><b>Warning</b>: Undefined array key "sort_order" in <b>/var/www/', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Submitted information with description "ab" via API. Response: warning (information_id undefined) BUT {"information_id":5,"success":"Success: You have modified information!"} - NO validation error.
+- Verdict: MATCHES bug claim. Minimum description validation not enforced (or not triggered by API payload). Sheet status Fail is appropriate.

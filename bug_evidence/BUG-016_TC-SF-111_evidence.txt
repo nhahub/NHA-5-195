@@ -1,0 +1,17 @@
+Bug ID: BUG-016
+TC ID: TC-SF-111
+Title: Country not selected — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Country="--- Please Select ---" 2) Continue
+
+Expected Result:
+"Please select a country!"
+
+Actual Result (from sheet):
+Address validation (country) -> {'redirect': 'http://localhost:8080/index.php?route=account/address&language=en-gb&customer_token=e38586980264569c260ed7734b'}
+
+Review Note:
+VERIFICATION: NOT re-executed (address form UI). Sheet actual indicates redirect happened (address saved?) when country not selected - contradicts expected. Needs UI retest.

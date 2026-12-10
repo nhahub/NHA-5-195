@@ -1,0 +1,17 @@
+Bug ID: BUG-041
+TC ID: TC-SF-335
+Title: Submit valid product return request — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Select product 2) Set quantity=1 3) Select return reason 4) Choose opened status 5) Enter valid comment 6) Submit
+
+Expected Result:
+Return success page appears; return record is created and visible in admin
+
+Actual Result (from sheet):
+Submit valid return request -> {'raw': '<b>Warning</b>: Undefined array key "product_id" in <b>/var/www/html/catalog/model/account/returns.php</b> on line <b>15</b>{"redirect":"http:\\/\\/localhost:8080\\/index.php?route=account\\/returns.succe', 'status': 200}
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual shows PHP warning "Undefined array key product_id" in returns model but also redirect to success page - partial match (functional but warning leak), similar to admin-side warnings.

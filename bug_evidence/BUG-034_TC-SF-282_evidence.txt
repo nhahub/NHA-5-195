@@ -1,0 +1,17 @@
+Bug ID: BUG-034
+TC ID: TC-SF-282
+Title: New payment address: Address 1 empty — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Address 1="" 2) Continue
+
+Expected Result:
+"Address 1 must be between 3 and 128 characters!"
+
+Actual Result (from sheet):
+Checkout payment address validation (address_1) -> {'redirect': 'http://localhost:8080/index.php?route=checkout/cart&language=en-gb'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same as BUG-033.

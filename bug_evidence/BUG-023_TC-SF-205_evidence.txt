@@ -1,0 +1,17 @@
+Bug ID: BUG-023
+TC ID: TC-SF-205
+Title: Verify comparison attributes — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open comparison page 2) Inspect rows
+
+Expected Result:
+Rows include Product, Image, Price, Model, Brand, Availability, Rating, Summary, Weight, Dimensions and available attributes
+
+Actual Result (from sheet):
+Comparison attributes present=False
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual "Comparison attributes present=False" is vague - no detail which attributes missing. Needs retest with screenshot.

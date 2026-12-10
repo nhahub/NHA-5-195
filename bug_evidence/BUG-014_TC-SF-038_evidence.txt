@@ -1,0 +1,17 @@
+Bug ID: BUG-014
+TC ID: TC-SF-038
+Title: Browser back after successful register — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Click browser Back 2) Resubmit form
+
+Expected Result:
+No duplicate account; duplicate email warning
+
+Actual Result (from sheet):
+Resubmit same email -> {'redirect': 'http://localhost:8080/index.php?route=account/register&language=en-gb'}
+
+Review Note:
+VERIFICATION: NOT re-executed in browser (requires full register+back+resubmit UI flow). Sheet actual shows redirect back to register page - which may actually indicate duplicate prevention worked; needs confirmation.

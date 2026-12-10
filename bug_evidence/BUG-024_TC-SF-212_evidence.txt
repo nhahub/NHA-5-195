@@ -1,0 +1,17 @@
+Bug ID: BUG-024
+TC ID: TC-SF-212
+Title: Submit review with valid data — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open Reviews tab 2) Enter Name 3) Enter review text of valid length 4) Select rating 5) Complete CAPTCHA if enabled 6) Submit
+
+Expected Result:
+Success message states review was submitted for approval; review is not immediately public when approval is required
+
+Actual Result (from sheet):
+Submit valid review -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. "raw: non-json" suggests API call format/endpoint issue in test harness, not necessarily product defect. Needs UI retest.

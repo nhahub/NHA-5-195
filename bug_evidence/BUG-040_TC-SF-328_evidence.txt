@@ -1,0 +1,17 @@
+Bug ID: BUG-040
+TC ID: TC-SF-328
+Title: View order details — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open Order History 2) Click View for one order
+
+Expected Result:
+Order details show Order ID, date, status, payment address, shipping address, methods, products, quantities and totals
+
+Actual Result (from sheet):
+Order details page displayed for order_id=7
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual says "Order details page displayed for order_id=7" which matches expected - marked Fail is contradictory. Likely FALSE FAIL.

@@ -1,0 +1,19 @@
+Bug ID: BUG-006
+TC ID: TC-AD-091
+Title: Add manufacturer with valid data — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Add New 2) Name="QA Brand" 3) Store=Default ticked 4) SEO keyword="qa-brand" 5) Save
+
+Expected Result:
+"Success: You have modified manufacturers!"; listed; shows on storefront Brand page (product/manufacturer)
+
+Actual Result (from sheet):
+Add manufacturer -> {'raw': '<b>Warning</b>: Undefined array key "image" in <b>/var/www/html/admin/model/catalog/manufacturer.php</b> on line <b>15</b>{"manufacturer_id":15,"success":"Success: You have modified manufacturers!"}', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Added manufacturer via API. Response: warning (manufacturer_id undefined) BUT {"manufacturer_id":14,"success":"Success: You have modified manufacturers!"}.
+- Verdict: PARTIAL MATCH. Created successfully; warning leak only.

@@ -1,0 +1,17 @@
+Bug ID: BUG-020
+TC ID: TC-SF-126
+Title: Remove product from wishlist — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open Wish List 2) Click Remove on one product
+
+Expected Result:
+"Success: You have modified your wish list!"; product removed; counter decreases
+
+Actual Result (from sheet):
+Removed iPhone; remaining wishlist count=2
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual says "Removed iPhone; remaining wishlist count=2" which sounds like it worked; marked Fail contradicts actual. Likely FALSE FAIL.

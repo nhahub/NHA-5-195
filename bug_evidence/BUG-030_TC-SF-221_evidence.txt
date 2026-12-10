@@ -1,0 +1,17 @@
+Bug ID: BUG-030
+TC ID: TC-SF-221
+Title: Submit XSS payload in review — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Name="QA User" 2) Text includes an image/script event payload within valid length 3) Select rating 4) Submit 5) Approve review 6) View storefront
+
+Expected Result:
+Payload is escaped or sanitised; no script executes in admin or storefront
+
+Actual Result (from sheet):
+XSS payload in review handled safely: {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same non-json pattern; cannot confirm XSS handling from this evidence.

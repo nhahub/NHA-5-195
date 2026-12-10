@@ -1,0 +1,19 @@
+Bug ID: BUG-011
+TC ID: TC-AD-153
+Title: Add customer with duplicate email — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Add customer 2) Enter existing email 3) Save
+
+Expected Result:
+Warning states E-Mail Address is already registered; duplicate customer is not created
+
+Actual Result (from sheet):
+Duplicate email -> {'raw': '<b>Warning</b>: Undefined array key "telephone" in <b>/var/www/html/admin/controller/customer/customer.php</b> on line <b>680</b><b>oc_strlen(): Argument #1 ($string) must be of type string, null give', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Submitted duplicate-ish email test@test.com via API. Response: customer was CREATED (success, customer_id=4) - no duplicate warning.
+- Verdict: DOES NOT MATCH sheet as stated (may depend on pre-existing data). Needs retest with a confirmed existing email.

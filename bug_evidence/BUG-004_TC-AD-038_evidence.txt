@@ -1,0 +1,19 @@
+Bug ID: BUG-004
+TC ID: TC-AD-038
+Title: Add product with minimum required data — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) General: Name="QA Phone X", Meta Title 2) Data: Model="QAX-1", Price=100, Quantity=10, Status=Enabled 3) SEO: keyword="qa-phone-x" 4) Links: Category=QA Phones 5) Save
+
+Expected Result:
+"Success: You have modified products!"; product in list; visible in storefront category
+
+Actual Result (from sheet):
+Add product QA Phone X -> {'raw': '<b>Warning</b>: Undefined array key "sku" in <b>/var/www/html/admin/model/catalog/product.php</b> on line <b>15</b><b>Warning</b>: Undefined array key "upc" in <b>/var/www/html/admin/model/catalog/pro', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Added product via API (catalog/product.save). Response: warnings (master_id/product_id/points/image undefined) BUT {"product_id":63,"success":"Success: You have modified products!"}.
+- Verdict: PARTIAL MATCH. Product creation succeeds; PHP warnings leak in response. Sheet marked Fail though expected success criteria met.

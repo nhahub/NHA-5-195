@@ -1,0 +1,17 @@
+Bug ID: BUG-017
+TC ID: TC-SF-112
+Title: Region not selected — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Region="--- Please Select ---" 2) Continue
+
+Expected Result:
+"Please select a region / state!"
+
+Actual Result (from sheet):
+Address validation (zone) -> {'redirect': 'http://localhost:8080/index.php?route=account/address&language=en-gb&customer_token=e38586980264569c260ed7734b'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same pattern as BUG-016.

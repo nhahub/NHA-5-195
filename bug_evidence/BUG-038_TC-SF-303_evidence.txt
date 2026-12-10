@@ -1,0 +1,17 @@
+Bug ID: BUG-038
+TC ID: TC-SF-303
+Title: Confirm section matches cart — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Complete sections 2) Inspect Confirm Order table
+
+Expected Result:
+Products, quantities, unit prices, option values, coupon line, shipping, tax and Total identical to cart page
+
+Actual Result (from sheet):
+Confirm Order table matches cart items and totals
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual says "Confirm Order table matches cart items and totals" which matches expected - marked Fail is contradictory. Likely FALSE FAIL.

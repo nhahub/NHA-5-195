@@ -1,0 +1,19 @@
+Bug ID: BUG-010
+TC ID: TC-AD-152
+Title: Add customer with invalid email — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Enter E-Mail=customer@ 2) Complete remaining fields 3) Save
+
+Expected Result:
+E-Mail validation appears; no customer row is created
+
+Actual Result (from sheet):
+Invalid email -> {'raw': '<b>Warning</b>: Undefined array key "telephone" in <b>/var/www/html/admin/controller/customer/customer.php</b> on line <b>680</b><b>oc_strlen(): Argument #1 ($string) must be of type string, null give', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Submitted invalid email "customer@". Response: {"error":{"email":"E-Mail Address does not appear to be valid!", "warning":"Warning: Please check the form carefully for errors!"}} plus PHP warning.
+- Verdict: PARTIAL MATCH. Validation works; PHP warning leaked. Not the same as "no customer row created" being blocked by fatal error.

@@ -1,0 +1,17 @@
+Bug ID: BUG-019
+TC ID: TC-SF-120
+Title: Set another address as default — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Edit address B 2) Default=Yes 3) Continue 4) Open Checkout
+
+Expected Result:
+Address B preselected at checkout; address A no longer default
+
+Actual Result (from sheet):
+Could not switch default address (insufficient addresses saved)
+
+Review Note:
+VERIFICATION: Sheet itself notes "Could not switch default address (insufficient addresses saved)". Verdict: BLOCKED/TEST DATA ISSUE, not a confirmed product bug.

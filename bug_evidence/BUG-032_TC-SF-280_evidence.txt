@@ -1,0 +1,17 @@
+Bug ID: BUG-032
+TC ID: TC-SF-280
+Title: Add new payment address with valid data — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Select "I want to use a new address" 2) Fill First, Last, Address 1, City, Postcode, Country, Region 3) Continue
+
+Expected Result:
+Address saved and selected; row added in oc_address; next sections load
+
+Actual Result (from sheet):
+New payment address at checkout -> {'redirect': 'http://localhost:8080/index.php?route=checkout/cart&language=en-gb'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual shows redirect to cart - suggests session/checkout state issue, not a clean address-save validation. Needs UI retest with item in cart and logged-in checkout flow.

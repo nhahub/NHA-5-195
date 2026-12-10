@@ -1,0 +1,17 @@
+Bug ID: BUG-029
+TC ID: TC-SF-217
+Title: Submit review without rating — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Enter valid name and review 2) Leave rating unselected 3) Submit
+
+Expected Result:
+"Warning: Please select a review rating!" or equivalent validation appears
+
+Actual Result (from sheet):
+Missing rating -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same pattern.

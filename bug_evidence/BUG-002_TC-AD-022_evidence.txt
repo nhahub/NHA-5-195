@@ -1,0 +1,19 @@
+Bug ID: BUG-002
+TC ID: TC-AD-022
+Title: Category Name 255 chars (max) — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Name=255 chars 2) Save
+
+Expected Result:
+Saved successfully
+
+Actual Result (from sheet):
+255-char category name -> {'raw': '<b>Warning</b>: Undefined array key "parent_id" in <b>/var/www/html/admin/controller/catalog/category.php</b> on line <b>390</b><b>Warning</b>: Undefined array key "image" in <b>/var/www/html/admin/mo', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Attempted via admin API with 255-char name/meta_title. Response showed PHP warnings (undefined category_id/meta_description) and DB escape type error due to payload shape; not a clean UI reproduction.
+- Verdict: INCONCLUSIVE from API-only attempt. Needs UI retest with full form. Sheet marks as Fail; plausible but evidence is insufficient/no screenshot.

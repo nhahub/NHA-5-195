@@ -1,0 +1,18 @@
+Bug ID: BUG-031
+TC ID: TC-SF-268
+Title: Open Estimate Shipping & Taxes — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open cart 2) Expand Estimate Shipping & Taxes
+
+Expected Result:
+Country, Region/State and Post Code fields with Get Quotes button displayed
+
+Actual Result (from sheet):
+Estimate Shipping & Taxes panel present in cart
+
+Review Note:
+VERIFICATION (live): Opened cart page when cart was empty - page showed empty shopping cart with Continue button, no Estimate Shipping & Taxes panel. Sheet says "panel present in cart" but also marked Fail (confusing). Panel typically appears only when cart has products. 
+Verdict: INCONCLUSIVE/TEST DATA ISSUE. Needs retest with product in cart.

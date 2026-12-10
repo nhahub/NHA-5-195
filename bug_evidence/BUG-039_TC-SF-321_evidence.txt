@@ -1,0 +1,17 @@
+Bug ID: BUG-039
+TC ID: TC-SF-321
+Title: Guest places order successfully — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Click Confirm Order
+
+Expected Result:
+Success page shown; oc_order row with customer_id = 0, email and address matching entered data; order visible in admin
+
+Actual Result (from sheet):
+Guest order created in oc_order with customer_id=0: []
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual shows empty list for customer_id=0 order - could mean query issue or order not created. Needs DB/UI confirmation.

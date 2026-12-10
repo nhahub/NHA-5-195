@@ -1,0 +1,19 @@
+Bug ID: BUG-008
+TC ID: TC-AD-144
+Title: Add return from admin with valid data — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Add New 2) Order ID=existing 3) First/Last Name, E-Mail, Telephone 4) Product="iPhone", Model="product 11", Quantity=1 5) Return Reason=Faulty, Opened=Yes 6) Return Action=Refunded 7) Status=Awaiting Products 8) Save
+
+Expected Result:
+"Success: You have modified returns!"; return listed; visible in that customer's storefront Returns if email matches account
+
+Actual Result (from sheet):
+Add return from admin -> {'raw': '<b>Warning</b>: Undefined array key "product_id" in <b>/var/www/html/admin/model/sale/returns.php</b> on line <b>15</b>{"return_id":7,"success":"Success: You have modified returns!"}', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Added return via admin API. Response: warnings (return_id undefined, product_id undefined) BUT {"return_id":3,"success":"Success: You have modified returns!"}.
+- Verdict: PARTIAL MATCH. Return created; PHP warnings leak.

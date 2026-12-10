@@ -1,0 +1,21 @@
+Bug ID: BUG-001
+TC ID: TC-AD-020
+Title: Add top-level category with valid data — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) General: Name="QA Phones" 2) Data: Parent=none, Status=Enabled, Top=Yes 3) SEO: keyword="qa-phones" 4) Save
+
+Expected Result:
+"Success: You have modified categories!"; row in oc_category + oc_category_description; appears in top menu on storefront
+
+Actual Result (from sheet):
+Add category QA Phones -> {'raw': '<b>Warning</b>: Undefined array key "image" in <b>/var/www/html/admin/model/catalog/category.php</b> on line <b>15</b>{"category_id":68,"success":"Success: You have modified categories!"}', 'status': 200}
+
+Review Note:
+VERIFICATION (live on local OpenCart 4.0.2.3, 2026-12-10):
+- Reproduced via admin API (catalog/category.save). Response: HTTP 200 with PHP warning "Undefined array key \"category_id\"..." AND {"category_id":65,"success":"Success: You have modified categories!"}.
+- Category WAS created successfully (success message + category_id returned).
+- Verdict: PARTIALLY MATCHES sheet. Real issue is PHP warning leaked in response; but TC expected/actual is inconsistent (marked Fail despite success). Severity should reflect "warning leak / dirty response" rather than functional failure.
+Evidence screenshot: (admin category form captured during review session).

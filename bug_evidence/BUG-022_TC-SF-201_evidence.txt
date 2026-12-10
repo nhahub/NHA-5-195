@@ -1,0 +1,18 @@
+Bug ID: BUG-022
+TC ID: TC-SF-201
+Title: Open unavailable or disabled product URL — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open direct product URL using its product_id
+
+Expected Result:
+Product Not Found page is shown; Add to Cart is unavailable; no PHP error or sensitive data appears
+
+Actual Result (from sheet):
+Disabled product URL shows Product not found page
+
+Review Note:
+VERIFICATION (live): Navigated to /index.php?route=product/product&product_id=99999. Page shows "The page you requested cannot be found!" / product not found page; no Add to Cart, no PHP error visible. Screenshot: BUG-022_TC-SF-201_invalid_product.jpg.
+Verdict: DOES NOT MATCH sheet status. Behavior matches expected. Should be PASS, not Fail.

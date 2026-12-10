@@ -1,0 +1,19 @@
+Bug ID: BUG-012
+TC ID: TC-AD-154
+Title: Add customer with password mismatch — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Password=Test@1234 2) Confirm=Test@9999 3) Save
+
+Expected Result:
+Password confirmation validation appears; customer is not created
+
+Actual Result (from sheet):
+Password mismatch -> {'raw': '<b>Warning</b>: Undefined array key "telephone" in <b>/var/www/html/admin/controller/customer/customer.php</b> on line <b>680</b><b>oc_strlen(): Argument #1 ($string) must be of type string, null give', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Submitted password mismatch. Response: {"error":{"confirm":"Password and password confirmation do not match!","warning":"Warning: Please check the form carefully for errors!"}} plus PHP warning.
+- Verdict: PARTIAL MATCH. Validation works; warning leak in response.

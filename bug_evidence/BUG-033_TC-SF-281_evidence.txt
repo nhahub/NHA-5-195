@@ -1,0 +1,17 @@
+Bug ID: BUG-033
+TC ID: TC-SF-281
+Title: New payment address: First Name empty — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Leave First Name empty 2) Fill rest 3) Continue
+
+Expected Result:
+"First Name must be between 1 and 32 characters!"; address not saved
+
+Actual Result (from sheet):
+Checkout payment address validation (firstname) -> {'redirect': 'http://localhost:8080/index.php?route=checkout/cart&language=en-gb'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Redirect to cart indicates checkout flow not properly reached; test likely blocked by precondition.

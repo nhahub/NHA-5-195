@@ -1,0 +1,17 @@
+Bug ID: BUG-036
+TC ID: TC-SF-284
+Title: New payment address: Country not selected — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Country="--- Please Select ---" 2) Continue
+
+Expected Result:
+"Please select a country!"; Region list disabled/empty
+
+Actual Result (from sheet):
+Checkout payment address validation (country) -> {'redirect': 'http://localhost:8080/index.php?route=checkout/cart&language=en-gb'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same as BUG-033.

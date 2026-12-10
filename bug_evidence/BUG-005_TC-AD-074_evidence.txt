@@ -1,0 +1,19 @@
+Bug ID: BUG-005
+TC ID: TC-AD-074
+Title: Add Select option with values — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Option Name="QA Colour" 2) Type=Select 3) Add values Red, Blue, Green with sort 1,2,3 4) Save
+
+Expected Result:
+"Success: You have modified options!"; rows in oc_option, oc_option_description, oc_option_value; option available in product Option tab autocomplete
+
+Actual Result (from sheet):
+Add Select option -> {'raw': '<b>Warning</b>: Undefined array key "image" in <b>/var/www/html/admin/model/catalog/option.php</b> on line <b>25</b><b>Unknown</b>: html_entity_decode(): Passing null to parameter #1 ($string) of type', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Added option via API. Response: warning (option_id undefined in controller) BUT {"option_id":13,"success":"Success: You have modified options!"}.
+- Verdict: PARTIAL MATCH. Option created; warning leak only.

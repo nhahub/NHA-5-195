@@ -1,0 +1,18 @@
+Bug ID: BUG-021
+TC ID: TC-SF-173
+Title: Invalid category path — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open /index.php?route=product/category&path=99999
+
+Expected Result:
+"Category not found!" page with Continue button; no PHP error
+
+Actual Result (from sheet):
+Invalid category path=99999 shows Category not found page without PHP error
+
+Review Note:
+VERIFICATION (live): Navigated to /index.php?route=product/category&path=99999. Page shows "The page you requested cannot be found!" with Continue button. No PHP error visible. Screenshot: BUG-021_TC-SF-173_invalid_category.jpg.
+Verdict: DOES NOT MATCH sheet status. Actual behavior matches expected. This should be PASS, not Fail.

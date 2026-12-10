@@ -1,0 +1,17 @@
+Bug ID: BUG-042
+TC ID: TC-SF-339
+Title: Access downloadable product after eligible order — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Open My Account 2) Click Downloads 3) Click download link
+
+Expected Result:
+Download is listed with remaining count and expiry where configured; file download begins successfully
+
+Actual Result (from sheet):
+Downloads page accessible from My Account
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet actual says "Downloads page accessible from My Account" which is only part of expected; does not confirm file download/count/expiry. Incomplete test evidence.

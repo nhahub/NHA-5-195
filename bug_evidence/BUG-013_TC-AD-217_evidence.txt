@@ -1,0 +1,19 @@
+Bug ID: BUG-013
+TC ID: TC-AD-217
+Title: Create admin user in restricted group — Failed on OpenCart 4.0.2.3
+Severity/Priority: High/High
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) System > Users > Users 2) Add user 3) Enter valid names, username, email and matching password 4) Assign QA Catalog Viewer 5) Status=Enabled 6) Save 7) Log in as new user
+
+Expected Result:
+User is created and can log in; only authorised menu items and routes are available
+
+Actual Result (from sheet):
+Create restricted admin user -> {'raw': '<b>Warning</b>: Undefined array key "image" in <b>/var/www/html/admin/model/user/user.php</b> on line <b>15</b>{"user_id":6,"success":"Success: You have modified users!"}', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Created user group via API successfully (user_group_id=4, with warning). User creation attempt returned username validation error due to test username length > 20 chars (test data issue).
+- Verdict: INCONCLUSIVE. Group creation works. User creation needs retest with valid <=20 char username. Sheet claim plausible but not fully confirmed by this run.

@@ -1,0 +1,17 @@
+Bug ID: BUG-018
+TC ID: TC-SF-118
+Title: Default address can be deleted without warning in OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Log in with 2+ addresses 2) Click Delete on default address
+
+Expected Result:
+Warning: You can not delete your default address!
+
+Actual Result (from sheet):
+Returned {'success': 'Your address has been successfully deleted'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Sheet says default address was deleted without warning - this would be a real defect if confirmed. Needs UI retest.

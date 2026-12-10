@@ -1,0 +1,19 @@
+Bug ID: BUG-009
+TC ID: TC-AD-151
+Title: Add customer with empty required fields — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Medium
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Leave First Name, Last Name, E-Mail and Password empty 2) Save
+
+Expected Result:
+Field-level validation appears; customer is not created
+
+Actual Result (from sheet):
+Empty required customer fields -> {'raw': '<b>Warning</b>: Undefined array key "telephone" in <b>/var/www/html/admin/controller/customer/customer.php</b> on line <b>680</b><b>oc_strlen(): Argument #1 ($string) must be of type string, null give', 'status': 200}
+
+Review Note:
+VERIFICATION (live):
+- Submitted empty customer add via API. Response: validation errors returned for firstname/lastname/email/password + warning "Undefined array key customer_id...".
+- Verdict: PARTIAL MATCH. Validation works, but PHP warning leaks. Sheet actual mentions telephone/oc_strlen type error - different symptom (likely when telephone field omitted entirely). Both indicate fragile validation handling.

@@ -1,0 +1,17 @@
+Bug ID: BUG-026
+TC ID: TC-SF-214
+Title: Submit review text below minimum length — Failed on OpenCart 4.0.2.3
+Severity/Priority: Medium/Low
+Environment: OpenCart 4.0.2.3 (Docker Local)
+
+Steps to Reproduce:
+1) Enter valid name 2) Enter short review 3) Select rating 4) Submit
+
+Expected Result:
+Validation states review text must be between configured limits, normally 25 and 1000 characters
+
+Actual Result (from sheet):
+Short review text -> {'raw': 'non-json'}
+
+Review Note:
+VERIFICATION: NOT re-executed. Same pattern.
